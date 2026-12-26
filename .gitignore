@@ -1,0 +1,22 @@
+# Large / third-party / local-only artifacts — not part of our submission
+data/
+venv-test/
+ExplainableCropAI/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+*.pth
+*.pt
+runs/
+outputs/
+outputs_repro/
+requirements.lock.txt
+gpu.txt
+faith_*.log
+*.zip
+
+# course paperwork (not a project deliverable)
+Cahier_des_charges*.pdf
+article/*.aux
+article/*.log
+article/*.xdv

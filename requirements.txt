@@ -1,0 +1,31 @@
+# Direct dependencies of IoT_Project.ipynb (Google Colab, Python 3.11, T4 GPU).
+# Versions marked [log] are confirmed from committed run outputs; the exact
+# transitive environment of our runs was captured with `pip freeze` inside the
+# notebook (cell 2) and stored with the run artifacts as requirements.lock.txt.
+#
+# Reference implementation pinned at commit:
+#   https://github.com/santoshray02/ExplainableCropAI/tree/96138f3363e46c5d9d4ee90e70c1443195ffc255
+
+# --- deep learning (Colab base image) ---
+torch>=2.4.0
+torchvision>=0.19.0
+timm>=1.0.0            # ConvNeXt V2 backbone
+
+# --- data / metrics ---
+numpy>=2.0.0           # run needed np.trapz -> np.trapezoid fix (see logs/00_setup_npfix.txt)
+pandas>=2.2.0
+scipy>=1.14.0
+scikit-learn>=1.5.0
+scikit-image==0.25.2   # [log] version printed by our run (logs/A9_lime_anomaly.txt)
+
+# --- explanation methods ---
+lime==0.2.0.1          # [log] version printed by our run (logs/A9_lime_anomaly.txt)
+shap>=0.46.0
+
+# --- misc ---
+imagehash>=4.3.1       # reference repo: split deduplication
+nltk>=3.9.0            # reference repo: NLG metrics
+opencv-python>=4.10.0
+Pillow>=10.4.0
+matplotlib>=3.9.0
+tqdm>=4.66.0
