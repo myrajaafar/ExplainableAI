@@ -1,0 +1,5 @@
+comparison,metric,mean_diff,ci95_lo,ci95_hi,excludes_zero
+drop0.0 minus drop0.3,insertion,0.0022,-0.0055,0.0097,no
+drop0.0 minus drop0.3,deletion,0.0225,0.0071,0.0379,yes
+repeat minus drop0.3 (noise floor),insertion,0.0,0.0,0.0,no
+repeat minus drop0.3 (noise floor),deletion,0.0,0.0,0.0,no

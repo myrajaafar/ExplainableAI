@@ -1,0 +1,11 @@
+class,n_images,mean_deletion_diff_drop0.0_minus_drop0.3
+bacterial_leaf_blight,16,-0.075
+bacterial_leaf_streak,8,-0.058
+bacterial_panicle_blight,5,0.092
+blast,53,0.083
+brown_spot,28,-0.109
+dead_heart,43,-0.01
+downy_mildew,16,-0.006
+hispa,56,0.046
+normal,53,0.074
+tungro,22,0.031

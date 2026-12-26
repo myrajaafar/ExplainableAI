@@ -1,0 +1,8 @@
+metric,value
+accuracy,97.7
+macro_precision,97.5
+macro_recall,97.4
+macro_f1,97.5
+top2_accuracy,99.5
+top3_accuracy,99.7
+n_test,1540

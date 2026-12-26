@@ -1,0 +1,3 @@
+variant,drop_rate,epochs,seed,test_accuracy,test_macro_f1,latency_ms,params_M,source_cell
+baseline,0.3,15,42,0.9766233766233766,0.9758568269680229,8.75,27.9,"12,25"
+no_dropout_ablation,0.0,15,42,0.9766233766233766,0.9746366253592363,8.69,27.9,"21,25"
