@@ -1,0 +1,14 @@
+# Released checkpoint download (v1.1)
+# Source cell 6 of IoT_Project.ipynb
+# Command/code that produced this output:
+#   # Download a pre-trained ConvNeXt V2 Tiny checkpoint from GitHub Releases.
+#   # This is a reference model trained on the paddy dataset — useful for quick sanity checks
+#   # before running our own training. The SHA256 hash verifies the file wasn't corrupted.
+#   %cd /content/ExplainableCropAI
+#   !wget -q -O experiments/outputs/baseline_convnextv2_tiny.pth https://github.com/santoshray02/ExplainableCropAI/releases/download/v1.1/convnextv2_tiny_paddy_doctor.pth
+#   !sha256sum experiments/outputs/baseline_convnextv2_tiny.pth
+
+----------------------------------------------------------------------
+
+/content/ExplainableCropAI
+cd0f3da78674441fc0475594f8732a89c68d991bbee5a4477eaceec2eda15d1f  experiments/outputs/baseline_convnextv2_tiny.pth

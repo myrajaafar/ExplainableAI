@@ -1,0 +1,54 @@
+# Appendix A8: per-image comparison vs paper
+# Source cell 48 of IoT_Project.ipynb
+# Command/code that produced this output:
+#   # DEBUGGING: Per-image comparison of our results vs the paper's published results.
+#   # Key finding: All methods match closely EXCEPT LIME on image 110151.jpg
+#   #   - Our deletion score: 0.136
+#   #   - Paper's deletion score: 0.483
+#   #   - Difference: -0.347 (huge!)
+#   # All other images for LIME differ by <0.04, and all other methods differ by <0.003.
+#   # This suggests a specific issue with that one image in the LIME explainer.
+#   import pandas as pd
+#   a = pd.read_csv("outputs_repro/explanation_per_image.csv")
+#   b = pd.read_csv("experiments/outputs/explanation_per_image.csv")
+#   m = a.merge(b, on=["method","image"], suffixes=("_you","_paper"))
+#   print(len(m), "rows (expect 180)")
+#   for k in ["insertion","deletion"]:
+#       m[k+"_diff"] = m[k+"_you"] - m[k+"_paper"]
+#   print(m.groupby("method")[["insertion_diff","deletion_diff"]].agg(["mean","std","min","max"]).round(4))
+#   print(m[m.method=="lime"].sort_values("deletion_diff")[["image","deletion_you","deletion_paper","deletion_diff"]].head(8))
+#   !pip show lime scikit-image | grep -E "Name|Version"
+
+----------------------------------------------------------------------
+
+180 rows (expect 180)
+          insertion_diff                         deletion_diff          \
+                    mean     std     min     max          mean     std   
+method                                                                   
+gradcam           0.0001  0.0004 -0.0007  0.0018        0.0003  0.0022   
+gradcampp         0.0000  0.0002 -0.0007  0.0005       -0.0002  0.0021   
+ig               -0.0001  0.0004 -0.0007  0.0013       -0.0002  0.0004   
+layercam         -0.0001  0.0004 -0.0018  0.0003        0.0007  0.0025   
+lime              0.0023  0.0112 -0.0093  0.0473       -0.0118  0.0641   
+shap             -0.0000  0.0005 -0.0011  0.0017       -0.0000  0.0007   
+              min     max  
+method                     
+gradcam   -0.0016  0.0112  
+gradcampp -0.0071  0.0027  
+ig        -0.0011  0.0009  
+layercam  -0.0025  0.0097  
+lime      -0.3468  0.0233  
+shap      -0.0021  0.0015  
+          image  deletion_you  deletion_paper  deletion_diff
+76   110151.jpg      0.135919        0.482715      -0.346796
+88   109704.jpg      0.155881        0.193556      -0.037675
+4    109434.jpg      0.696725        0.713663      -0.016938
+166  105645.jpg      0.884116        0.897820      -0.013704
+100  107687.jpg      0.759327        0.762930      -0.003603
+106  103578.jpg      0.214655        0.217321      -0.002666
+142  109427.jpg      0.905087        0.907586      -0.002499
+160  104543.jpg      0.973182        0.975633      -0.002451
+Name: lime
+Version: 0.2.0.1
+Name: scikit-image
+Version: 0.25.2

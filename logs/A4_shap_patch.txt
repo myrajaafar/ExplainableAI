@@ -1,0 +1,18 @@
+# Appendix A4: SHAP output shape patch (git diff)
+# Source cell 40 of IoT_Project.ipynb
+# Command/code that produced this output:
+#   # DEBUGGING: Patch run_explanation_comparison.py to handle newer SHAP output format.
+#   # Newer shap versions return a 5D array instead of a list of per-class arrays.
+#   # We add code to detect the 5D shape and extract the correct class dimension.
+#   %cd /content/ExplainableCropAI
+#   p = "experiments/run_explanation_comparison.py"
+#   s = open(p).read()
+#   old = "    sv = shap_values[class_idx] if isinstance(shap_values, list) else shap_values\n"
+#   new = old + "    sv = np.asarray(sv)\n    if sv.ndim == 5:  # newer shap: (1, C, H, W, n_classes)\n        sv = sv[..., class_idx]\n"
+#   assert old in s, "line not found"
+#   open(p, "w").write(s.replace(old, new))
+
+----------------------------------------------------------------------
+
+/content/ExplainableCropAI
+12433

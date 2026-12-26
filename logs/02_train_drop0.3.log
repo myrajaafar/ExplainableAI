@@ -1,0 +1,32 @@
+# MAIN RUN: baseline training, dropout=0.3, 15 epochs, seed=42
+# Source cell 12 of IoT_Project.ipynb
+# Command/code that produced this output:
+#   # Main baseline training run: 15 epochs, dropout=0.3, seed=42.
+#   # Results: ~97.7% test accuracy, ~97.6% macro F1.
+#   # The model learns quickly — reaches 95%+ validation accuracy by epoch 6.
+#   !mkdir -p runs/drop0.3 runs/drop0.0
+#   !python experiments/run_baselines_ablation.py --mode baselines --backbones convnextv2_tiny --epochs 15 --batch-size 32 --seed 42 --drop-rate 0.3 --splits-csv experiments/outputs/splits.csv --output-dir runs/drop0.3 2>&1 | tee runs/drop0.3/train.log
+
+----------------------------------------------------------------------
+
+=== Baseline: convnextv2_tiny ===
+  epoch 1/15  val_acc=0.8456
+  epoch 2/15  val_acc=0.8998
+  epoch 3/15  val_acc=0.9183
+  epoch 4/15  val_acc=0.9311
+  epoch 5/15  val_acc=0.9419
+  epoch 6/15  val_acc=0.9553
+  epoch 7/15  val_acc=0.9566
+  epoch 8/15  val_acc=0.9675
+  epoch 9/15  val_acc=0.9713
+  epoch 10/15  val_acc=0.9726
+  epoch 11/15  val_acc=0.9649
+  epoch 12/15  val_acc=0.9726
+  epoch 13/15  val_acc=0.9738
+  epoch 14/15  val_acc=0.9745
+  epoch 15/15  val_acc=0.9745
+  test: {'accuracy': 0.9766233766233766, 'macro_f1': 0.9758568269680229}
+
+=== Baseline comparison ===
+       backbone  params_M  latency_ms  accuracy  macro_f1
+convnextv2_tiny      27.9        8.75  0.976623  0.975857

@@ -1,0 +1,21 @@
+# Patch: --drop-rate CLI argument (git diff --stat)
+# Source cell 8 of IoT_Project.ipynb
+# Command/code that produced this output:
+#   # DEBUGGING/PATCH: Replace hardcoded drop_rate=0.3 with a CLI argument --drop-rate.
+#   # This lets us run the same script twice with different dropout settings for the ablation study.
+#   %cd /content/ExplainableCropAI
+#   p = "experiments/run_baselines_ablation.py"
+#   s = open(p).read()
+#   a = "build_model(bb, args.num_classes, drop_rate=0.3, pretrained=True)"
+#   b = "    ap.add_argument('--seed', type=int, default=42)\n"
+#   assert a in s and b in s
+#   s = s.replace(a, "build_model(bb, args.num_classes, drop_rate=args.drop_rate, pretrained=True)")
+#   s = s.replace(b, b + "    ap.add_argument('--drop-rate', type=float, default=0.3)\n")
+#   open(p, "w").write(s)
+#   !git diff --stat
+
+----------------------------------------------------------------------
+
+/content/ExplainableCropAI
+ experiments/run_baselines_ablation.py | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)

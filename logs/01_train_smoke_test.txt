@@ -1,0 +1,20 @@
+# Smoke test: 1 epoch, dropout=0.3
+# Source cell 10 of IoT_Project.ipynb
+# Command/code that produced this output:
+#   # Smoke test: train for just 1 epoch to verify the pipeline works end-to-end.
+#   # Expected: ~84-85% validation accuracy after 1 epoch (good starting point).
+#   # Takes ~4 minutes on a T4 GPU.
+#   %%time
+#   !mkdir -p runs/test
+#   !python experiments/run_baselines_ablation.py --mode baselines --backbones convnextv2_tiny --epochs 1 --batch-size 32 --seed 42 --drop-rate 0.3 --splits-csv experiments/outputs/splits.csv --output-dir runs/test 2>&1 | tee runs/test/time_test.log
+
+----------------------------------------------------------------------
+
+=== Baseline: convnextv2_tiny ===
+  epoch 1/1  val_acc=0.8456
+  test: {'accuracy': 0.8590909090909091, 'macro_f1': 0.8347636654794226}
+
+=== Baseline comparison ===
+       backbone  params_M  latency_ms  accuracy  macro_f1
+convnextv2_tiny      27.9       11.91  0.859091  0.834764
+Wall time: 4min 21s

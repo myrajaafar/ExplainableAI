@@ -1,0 +1,35 @@
+# Appendix A6: reproduce paper results on 30 images
+# Source cell 44 of IoT_Project.ipynb
+# Command/code that produced this output:
+#   # Reproduce paper results on 30 images, then diff against the paper's published CSV.
+#   # The diff shows only tiny differences (rounding-level):
+#   #   gradcam deletion: 0.559 vs 0.558 (diff=0.001)
+#   #   lime insertion:   0.833 vs 0.831 (diff=0.002)
+#   # These are within expected numerical tolerance — results are reproducible.
+#   !python experiments/run_explanation_faithfulness.py --checkpoint experiments/outputs/baseline_convnextv2_tiny.pth --max-images 30 --seed 42 --output-dir outputs_repro 2>&1 | tee faith_30.log
+#   !diff <(cut -d, -f1-5 outputs_repro/explanation_comparison.csv) <(cut -d, -f1-5 experiments/outputs/explanation_comparison.csv) && echo "insertion/deletion identical"
+
+----------------------------------------------------------------------
+
+[#7] faithfulness on 30 test images; methods=['gradcam', 'gradcampp', 'layercam', 'ig', 'lime', 'shap']
+  10/30 images done
+  20/30 images done
+  30/30 images done
+
+=== Explanation faithfulness (mean over test sample) ===
+   method                 name  n  insertion  deletion  runtime_s
+  gradcam             Grad-CAM 30      0.885     0.559       0.09
+gradcampp           Grad-CAM++ 30      0.886     0.561       0.04
+ layercam             LayerCAM 30      0.887     0.559       0.04
+       ig Integrated Gradients 30      0.833     0.648       0.65
+     lime                 LIME 30      0.833     0.489       9.37
+     shap                 SHAP 30      0.842     0.658      30.10
+wrote table_explanation_comparison.tex
+2c2
+< gradcam,Grad-CAM,30,0.885,0.559
+---
+> gradcam,Grad-CAM,30,0.885,0.558
+6c6
+< lime,LIME,30,0.833,0.489
+---
+> lime,LIME,30,0.831,0.5

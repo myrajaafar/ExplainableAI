@@ -1,0 +1,16 @@
+# Appendix A6: diff vs paper CSV (insertion/deletion)
+# Source cell 46 of IoT_Project.ipynb
+# Command/code that produced this output:
+#   # DEBUGGING: Re-run LIME alone to check reproducibility.
+#   # LIME uses random sampling internally, so results vary slightly between runs.
+#   # First run: insertion=0.833, deletion=0.489
+#   # Second run: insertion=0.837, deletion=0.488
+#   # The variation is small (~0.004) and expected for a stochastic method.
+#   !python experiments/run_explanation_faithfulness.py --checkpoint experiments/outputs/baseline_convnextv2_tiny.pth --methods lime --max-images 30 --seed 42 --output-dir outputs_lime2 2>&1 | tail -4
+
+----------------------------------------------------------------------
+
+=== Explanation faithfulness (mean over test sample) ===
+method name  n  insertion  deletion  runtime_s
+  lime LIME 30      0.837     0.488       9.36
+wrote table_explanation_comparison.tex

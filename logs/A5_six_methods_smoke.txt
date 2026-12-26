@@ -1,0 +1,21 @@
+# Appendix A5: 6 explanation methods, 5 images
+# Source cell 42 of IoT_Project.ipynb
+# Command/code that produced this output:
+#   # Smoke test: run all 6 explanation methods on 5 images.
+#   # This verifies each method produces valid insertion/deletion scores.
+#   # Note: SHAP is ~600x slower than Grad-CAM (30s vs 0.05s per image).
+#   !python experiments/run_explanation_faithfulness.py --checkpoint experiments/outputs/baseline_convnextv2_tiny.pth --max-images 5 --seed 42 --output-dir outputs_repro 2>&1 | tee faith_smoke.log
+
+----------------------------------------------------------------------
+
+[#7] faithfulness on 5 test images; methods=['gradcam', 'gradcampp', 'layercam', 'ig', 'lime', 'shap']
+
+=== Explanation faithfulness (mean over test sample) ===
+   method                 name  n  insertion  deletion  runtime_s
+  gradcam             Grad-CAM  5      0.914     0.488       0.24
+gradcampp           Grad-CAM++  5      0.916     0.506       0.05
+ layercam             LayerCAM  5      0.916     0.500       0.04
+       ig Integrated Gradients  5      0.897     0.564       0.76
+     lime                 LIME  5      0.852     0.382       9.38
+     shap                 SHAP  5      0.885     0.572      30.29
+wrote table_explanation_comparison.tex

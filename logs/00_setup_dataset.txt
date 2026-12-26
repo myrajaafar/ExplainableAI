@@ -1,0 +1,22 @@
+# Dataset mount / listing (Paddy Doctor, 10407 images)
+# Source cell 4 of IoT_Project.ipynb
+# Command/code that produced this output:
+#   # Mount Google Drive and extract the paddy disease dataset.
+#   # The dataset zip contains train_images/ organized by disease class:
+#   #   bacterial_leaf_blight, bacterial_leaf_streak, bacterial_panicle_blight,
+#   #   blast, brown_spot, dead_heart, downy_mildew, hispa, normal, tungro
+#   # We symlink the extracted images into the repo so the training script can find them.
+#   from google.colab import drive; drive.mount('/content/drive')
+#   !mkdir -p /content/data
+#   !unzip -q /content/drive/MyDrive/bridge_ai/paddy-disease-classification.zip 'train_images/*' -d /content/data
+#   !ln -s /content/data/train_images /content/ExplainableCropAI/train_images
+#   !ls /content/ExplainableCropAI/train_images
+#   !find /content/data/train_images -name "*.jpg" | wc -l
+
+----------------------------------------------------------------------
+
+Mounted at /content/drive
+bacterial_leaf_blight	  blast       downy_mildew  tungro
+bacterial_leaf_streak	  brown_spot  hispa
+bacterial_panicle_blight  dead_heart  normal
+10407

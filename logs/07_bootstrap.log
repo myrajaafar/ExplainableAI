@@ -1,0 +1,40 @@
+# Paired bootstrap, 5000 resamples, seed=42 (incl. noise floor)
+# Source cell 29 of IoT_Project.ipynb
+# Command/code that produced this output:
+#   # Paired bootstrap analysis: compare explanation faithfulness between the two models.
+#   # For each of 300 test images, we compute the difference in insertion/deletion scores.
+#   # Then we bootstrap-resample 5000 times to get 95% confidence intervals.
+#   #
+#   # Results interpretation:
+#   # - insertion diff: CI crosses zero → no significant difference
+#   # - deletion diff: CI [+0.007, +0.038] → dropout=0.0 has slightly WORSE deletion scores
+#   #   (meaning its explanations are slightly less faithful)
+#   # - noise floor is exactly 0.0000 → the pipeline is deterministic
+#   import pandas as pd, numpy as np
+#   
+#   def paired(pa, pb, label):
+#       a = pd.read_csv(pa); b = pd.read_csv(pb)
+#       a = a[a.method == "gradcampp"]; b = b[b.method == "gradcampp"]
+#       m = a.merge(b, on="image", suffixes=("_a", "_b"))
+#       print(f"\n{label}: {len(m)} paired images")
+#       rng = np.random.default_rng(42)
+#       for k in ["insertion", "deletion"]:
+#           d = (m[k + "_b"] - m[k + "_a"]).values
+#           boots = [rng.choice(d, len(d)).mean() for _ in range(5000)]
+#           lo, hi = np.percentile(boots, [2.5, 97.5])
+#           print(f"  {k}: mean diff {d.mean():+.4f}  95% CI [{lo:+.4f}, {hi:+.4f}]")
+#   
+#   f = "explanation_per_image.csv"
+#   paired(f"runs/drop0.3/faith/{f}", f"runs/drop0.0/faith/{f}", "NO-DROPOUT minus BASELINE")
+#   paired(f"runs/drop0.3/faith/{f}", f"runs/drop0.3/faith_repeat/{f}", "BASELINE repeat minus BASELINE (noise floor)")
+
+----------------------------------------------------------------------
+
+
+NO-DROPOUT minus BASELINE: 300 paired images
+  insertion: mean diff +0.0022  95% CI [-0.0055, +0.0097]
+  deletion: mean diff +0.0225  95% CI [+0.0071, +0.0379]
+
+BASELINE repeat minus BASELINE (noise floor): 300 paired images
+  insertion: mean diff +0.0000  95% CI [+0.0000, +0.0000]
+  deletion: mean diff +0.0000  95% CI [+0.0000, +0.0000]

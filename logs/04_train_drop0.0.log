@@ -1,0 +1,35 @@
+# ABLATION: dropout=0.0, 15 epochs, seed=42
+# Source cell 21 of IoT_Project.ipynb
+# Command/code that produced this output:
+#   # Ablation: Train with dropout=0.0 (no regularization) for 15 epochs.
+#   # This lets us compare whether dropout improves explanation quality.
+#   # Clean up any leftover eval/faith outputs from a previous run first.
+#   %%bash
+#   cd /content/ExplainableCropAI
+#   BS=32
+#   rm -rf runs/drop0.0/eval runs/drop0.0/faith runs/drop0.0/eval.log runs/drop0.0/faith.log
+#   python experiments/run_baselines_ablation.py --mode baselines --backbones convnextv2_tiny --epochs 15 --batch-size $BS --seed 42 --drop-rate 0.0 --splits-csv experiments/outputs/splits.csv --output-dir runs/drop0.0 2>&1 | tee runs/drop0.0/train.log
+
+----------------------------------------------------------------------
+
+=== Baseline: convnextv2_tiny ===
+  epoch 1/15  val_acc=0.8705
+  epoch 2/15  val_acc=0.9190
+  epoch 3/15  val_acc=0.9126
+  epoch 4/15  val_acc=0.9483
+  epoch 5/15  val_acc=0.9470
+  epoch 6/15  val_acc=0.9534
+  epoch 7/15  val_acc=0.9636
+  epoch 8/15  val_acc=0.9585
+  epoch 9/15  val_acc=0.9687
+  epoch 10/15  val_acc=0.9751
+  epoch 11/15  val_acc=0.9713
+  epoch 12/15  val_acc=0.9713
+  epoch 13/15  val_acc=0.9738
+  epoch 14/15  val_acc=0.9738
+  epoch 15/15  val_acc=0.9732
+  test: {'accuracy': 0.9766233766233766, 'macro_f1': 0.9746366253592363}
+
+=== Baseline comparison ===
+       backbone  params_M  latency_ms  accuracy  macro_f1
+convnextv2_tiny      27.9        8.69  0.976623  0.974637

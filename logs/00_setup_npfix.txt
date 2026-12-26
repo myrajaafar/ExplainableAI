@@ -1,0 +1,14 @@
+# NumPy fix np.trapz -> np.trapezoid
+# Source cell 14 of IoT_Project.ipynb
+# Command/code that produced this output:
+#   # DEBUGGING: Fix NumPy 2.0 compatibility issue.
+#   # np.trapz was deprecated in NumPy 1.24 and removed in NumPy 2.0.
+#   # The replacement is np.trapezoid (same functionality, new name).
+#   %cd /content/ExplainableCropAI
+#   !sed -i 's/np\.trapz/np.trapezoid/g' src/evaluation/explanation_metrics.py
+#   !grep -rn "trapz" src experiments
+
+----------------------------------------------------------------------
+
+/content/ExplainableCropAI
+grep: src/evaluation/__pycache__/explanation_metrics.cpython-313.pyc: binary file matches

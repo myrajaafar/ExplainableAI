@@ -1,0 +1,15 @@
+# Debug: files in runs/drop0.0
+# Source cell 18 of IoT_Project.ipynb
+# Command/code that produced this output:
+#   # DEBUGGING: Check what files exist in runs/drop0.0/ and verify our script patch was applied.
+#   # The train.log doesn't exist yet because we haven't run the dropout=0.0 training.
+#   !git diff --stat
+#   !ls runs/drop0.0
+#   !tail -5 runs/drop0.0/train.log
+
+----------------------------------------------------------------------
+
+ experiments/run_baselines_ablation.py | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+eval  eval.log	faith  faith.log
+tail: cannot open 'runs/drop0.0/train.log' for reading: No such file or directory

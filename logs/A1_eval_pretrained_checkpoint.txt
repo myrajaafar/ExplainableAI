@@ -1,0 +1,29 @@
+# Appendix A1: evaluation of released checkpoint (pre-patch)
+# Source cell 34 of IoT_Project.ipynb
+# Command/code that produced this output:
+#   # Evaluate the pre-trained checkpoint (not our own trained model).
+#   # This gives us a reference point: 97.5% accuracy on the test set.
+#   !python experiments/run_eval.py --checkpoint experiments/outputs/baseline_convnextv2_tiny.pth --splits-csv experiments/outputs/splits.csv 2>&1 | tee run_eval.log
+
+----------------------------------------------------------------------
+
+{
+  "accuracy": 97.5,
+  "macro_precision": 97.2,
+  "macro_recall": 96.6,
+  "macro_f1": 96.9,
+  "top2_accuracy": 99.5,
+  "top3_accuracy": 99.7,
+  "n_test": 1540
+}
+                   class  precision  recall   f1  support
+   bacterial_leaf_blight      100.0    90.5 95.0       74
+   bacterial_leaf_streak      100.0    96.1 98.0       51
+bacterial_panicle_blight       96.0    98.0 97.0       49
+                   blast       98.0    97.2 97.6      249
+              brown_spot       96.6    99.3 97.9      142
+              dead_heart      100.0    99.5 99.8      217
+            downy_mildew       90.7    91.7 91.2       96
+                   hispa       97.6    99.2 98.4      245
+                  normal       98.5    98.1 98.3      266
+                  tungro       94.8    96.7 95.7      151

@@ -1,0 +1,21 @@
+# Side-by-side comparison dropout=0.3 vs dropout=0.0
+# Source cell 25 of IoT_Project.ipynb
+# Command/code that produced this output:
+#   # Compare the two training runs side-by-side.
+#   # Both achieve ~97.7% accuracy — dropout doesn't hurt performance.
+#   # The interesting difference will be in the explanation quality (next section).
+#   %cd /content/ExplainableCropAI
+#   !cat runs/drop0.3/baselines.csv
+#   !cat runs/drop0.0/baselines.csv
+#   !tail -3 runs/drop0.0/train.log
+
+----------------------------------------------------------------------
+
+/content/ExplainableCropAI
+backbone,params_M,latency_ms,accuracy,macro_f1
+convnextv2_tiny,27.9,8.75,0.9766233766233766,0.9758568269680229
+backbone,params_M,latency_ms,accuracy,macro_f1
+convnextv2_tiny,27.9,8.69,0.9766233766233766,0.9746366253592363
+=== Baseline comparison ===
+       backbone  params_M  latency_ms  accuracy  macro_f1
+convnextv2_tiny      27.9        8.69  0.976623  0.974637

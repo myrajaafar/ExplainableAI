@@ -1,0 +1,18 @@
+# Faithfulness smoke test: 5 images
+# Source cell 16 of IoT_Project.ipynb
+# Command/code that produced this output:
+#   # Quick faithfulness test on 5 images to verify the explanation pipeline works.
+#   # Grad-CAM++ generates heatmaps showing which pixels influenced the model's decision.
+#   # 'insertion' and 'deletion' metrics measure how well the heatmap identifies important pixels:
+#   #   - insertion: progressively add pixels in heatmap order → accuracy should rise quickly
+#   #   - deletion: progressively remove pixels in heatmap order → accuracy should drop quickly
+#   !python experiments/run_explanation_faithfulness.py --checkpoint runs/drop0.3/baseline_convnextv2_tiny.pth --methods gradcampp --max-images 5 --seed 42 --output-dir runs/test_faith 2>&1 | tail -6
+
+----------------------------------------------------------------------
+
+[#7] faithfulness on 5 test images; methods=['gradcampp']
+
+=== Explanation faithfulness (mean over test sample) ===
+   method       name  n  insertion  deletion  runtime_s
+gradcampp Grad-CAM++  5      0.918     0.503       0.22
+wrote table_explanation_comparison.tex

@@ -1,0 +1,50 @@
+# Full evaluation (drop0.0) + faithfulness 300 images (both models)
+# Source cell 27 of IoT_Project.ipynb
+# Command/code that produced this output:
+#   # Run three things in sequence:
+#   # 1. Full evaluation of dropout=0.0 model (per-class precision/recall/F1)
+#   # 2. Explanation faithfulness for both models (dropout=0.3 and dropout=0.0) on 300 images
+#   # 3. A repeat run of dropout=0.3 to establish the noise floor
+#   #    (if the same run gives different results, that's the measurement noise)
+#   %%bash
+#   cd /content/ExplainableCropAI
+#   python experiments/run_eval.py --checkpoint runs/drop0.0/baseline_convnextv2_tiny.pth --splits-csv experiments/outputs/splits.csv --output-dir runs/drop0.0/eval 2>&1 | tee runs/drop0.0/eval.log
+#   for D in 0.3 0.0; do
+#     python experiments/run_explanation_faithfulness.py --checkpoint runs/drop$D/baseline_convnextv2_tiny.pth --methods gradcampp --max-images 300 --seed 42 --output-dir runs/drop$D/faith 2>&1 | tee runs/drop$D/faith.log
+#   done
+#   python experiments/run_explanation_faithfulness.py --checkpoint runs/drop0.3/baseline_convnextv2_tiny.pth --methods gradcampp --max-images 300 --seed 42 --output-dir runs/drop0.3/faith_repeat 2>&1 | tail -4
+
+----------------------------------------------------------------------
+
+{
+  "accuracy": 97.7,
+  "macro_precision": 97.5,
+  "macro_recall": 97.4,
+  "macro_f1": 97.5,
+  "top2_accuracy": 99.5,
+  "top3_accuracy": 99.7,
+  "n_test": 1540
+}
+                   class  precision  recall   f1  support
+   bacterial_leaf_blight       97.4   100.0 98.7       74
+   bacterial_leaf_streak      100.0    98.0 99.0       51
+bacterial_panicle_blight       98.0    98.0 98.0       49
+                   blast       98.8    96.8 97.8      249
+              brown_spot       97.3   100.0 98.6      142
+              dead_heart       99.5    99.5 99.5      217
+            downy_mildew       93.5    89.6 91.5       96
+                   hispa       97.6    98.4 98.0      245
+                  normal       97.4    98.5 97.9      266
+                  tungro       96.0    95.4 95.7      151
+
+=== Explanation faithfulness (mean over test sample) ===
+   method       name   n  insertion  deletion  runtime_s
+gradcampp Grad-CAM++ 300      0.855     0.566       0.04
+
+=== Explanation faithfulness (mean over test sample) ===
+   method       name   n  insertion  deletion  runtime_s
+gradcampp Grad-CAM++ 300      0.857     0.588       0.04
+
+=== Explanation faithfulness (mean over test sample) ===
+   method       name   n  insertion  deletion  runtime_s
+gradcampp Grad-CAM++ 300      0.855     0.566       0.04

@@ -1,0 +1,17 @@
+# Appendix A3: np.trapezoid patch check
+# Source cell 38 of IoT_Project.ipynb
+# Command/code that produced this output:
+#   # DEBUGGING: Verify the np.trapz → np.trapezoid patch was applied.
+#   # First grep shows the old name (before patch), second shows the new name (after patch).
+#   %cd /content/ExplainableCropAI
+#   !grep -rn "trapz" src experiments
+#   !sed -i 's/np\.trapz/np.trapezoid/g' src/evaluation/explanation_metrics.py
+#   !grep -rn "trapz\|trapezoid" src experiments
+
+----------------------------------------------------------------------
+
+/content/ExplainableCropAI
+src/evaluation/explanation_metrics.py:117:        insertion_auc = np.trapz(insertion_scores) / len(insertion_scores)
+src/evaluation/explanation_metrics.py:118:        deletion_auc = 1 - np.trapz(deletion_scores) / len(deletion_scores)
+src/evaluation/explanation_metrics.py:117:        insertion_auc = np.trapezoid(insertion_scores) / len(insertion_scores)
+src/evaluation/explanation_metrics.py:118:        deletion_auc = 1 - np.trapezoid(deletion_scores) / len(deletion_scores)

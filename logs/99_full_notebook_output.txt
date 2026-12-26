@@ -1,0 +1,370 @@
+# Verbatim chronological output dump of IoT_Project.ipynb
+# Extracted from the committed notebook; nothing added or edited.
+
+======================================================================
+CELL 2: # Clone the ExplainableCropAI repo and install all required Python packages.
+======================================================================
+/content
+Cloning into 'ExplainableCropAI'...
+Receiving objects: 100% (497/497), 19.61 MiB | 17.95 MiB/s, done.
+96138f3363e46c5d9d4ee90e70c1443195ffc255
+
+
+======================================================================
+CELL 4: # Mount Google Drive and extract the paddy disease dataset.
+======================================================================
+Mounted at /content/drive
+bacterial_leaf_blight	  blast       downy_mildew  tungro
+bacterial_leaf_streak	  brown_spot  hispa
+bacterial_panicle_blight  dead_heart  normal
+10407
+
+
+======================================================================
+CELL 6: # Download a pre-trained ConvNeXt V2 Tiny checkpoint from GitHub Releases.
+======================================================================
+/content/ExplainableCropAI
+cd0f3da78674441fc0475594f8732a89c68d991bbee5a4477eaceec2eda15d1f  experiments/outputs/baseline_convnextv2_tiny.pth
+
+
+======================================================================
+CELL 8: # DEBUGGING/PATCH: Replace hardcoded drop_rate=0.3 with a CLI argument --drop-rate.
+======================================================================
+/content/ExplainableCropAI
+ experiments/run_baselines_ablation.py | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+
+======================================================================
+CELL 10: # Smoke test: train for just 1 epoch to verify the pipeline works end-to-end.
+======================================================================
+=== Baseline: convnextv2_tiny ===
+  epoch 1/1  val_acc=0.8456
+  test: {'accuracy': 0.8590909090909091, 'macro_f1': 0.8347636654794226}
+
+=== Baseline comparison ===
+       backbone  params_M  latency_ms  accuracy  macro_f1
+convnextv2_tiny      27.9       11.91  0.859091  0.834764
+Wall time: 4min 21s
+
+
+======================================================================
+CELL 12: # Main baseline training run: 15 epochs, dropout=0.3, seed=42.
+======================================================================
+=== Baseline: convnextv2_tiny ===
+  epoch 1/15  val_acc=0.8456
+  epoch 2/15  val_acc=0.8998
+  epoch 3/15  val_acc=0.9183
+  epoch 4/15  val_acc=0.9311
+  epoch 5/15  val_acc=0.9419
+  epoch 6/15  val_acc=0.9553
+  epoch 7/15  val_acc=0.9566
+  epoch 8/15  val_acc=0.9675
+  epoch 9/15  val_acc=0.9713
+  epoch 10/15  val_acc=0.9726
+  epoch 11/15  val_acc=0.9649
+  epoch 12/15  val_acc=0.9726
+  epoch 13/15  val_acc=0.9738
+  epoch 14/15  val_acc=0.9745
+  epoch 15/15  val_acc=0.9745
+  test: {'accuracy': 0.9766233766233766, 'macro_f1': 0.9758568269680229}
+
+=== Baseline comparison ===
+       backbone  params_M  latency_ms  accuracy  macro_f1
+convnextv2_tiny      27.9        8.75  0.976623  0.975857
+
+
+======================================================================
+CELL 14: # DEBUGGING: Fix NumPy 2.0 compatibility issue.
+======================================================================
+/content/ExplainableCropAI
+grep: src/evaluation/__pycache__/explanation_metrics.cpython-313.pyc: binary file matches
+
+
+======================================================================
+CELL 16: # Quick faithfulness test on 5 images to verify the explanation pipeline works.
+======================================================================
+[#7] faithfulness on 5 test images; methods=['gradcampp']
+
+=== Explanation faithfulness (mean over test sample) ===
+   method       name  n  insertion  deletion  runtime_s
+gradcampp Grad-CAM++  5      0.918     0.503       0.22
+wrote table_explanation_comparison.tex
+
+
+======================================================================
+CELL 18: # DEBUGGING: Check what files exist in runs/drop0.0/ and verify our script patch was applied.
+======================================================================
+ experiments/run_baselines_ablation.py | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+eval  eval.log	faith  faith.log
+tail: cannot open 'runs/drop0.0/train.log' for reading: No such file or directory
+
+
+======================================================================
+CELL 19: # DEBUGGING: Inspect the training config saved by run_baselines_ablation.py.
+======================================================================
+/content/ExplainableCropAI
+{
+  "mode": "baselines",
+  "splits_csv": "experiments/outputs/splits.csv",
+  "backbone": "convnextv2_tiny",
+  "backbones": [
+    "convnextv2_tiny"
+  ],
+  "num_classes": 10,
+  "epochs": 15,
+  "batch_size": 32,
+  "lr": 0.0001,
+  "input_size": 224,
+  "mc_samples": 30,
+  "output_dir": "runs/drop0.3",
+  "seed": 42,
+  "drop_rate": 0.3,
+  "cpu": false
+}
+
+
+======================================================================
+CELL 21: # Ablation: Train with dropout=0.0 (no regularization) for 15 epochs.
+======================================================================
+=== Baseline: convnextv2_tiny ===
+  epoch 1/15  val_acc=0.8705
+  epoch 2/15  val_acc=0.9190
+  epoch 3/15  val_acc=0.9126
+  epoch 4/15  val_acc=0.9483
+  epoch 5/15  val_acc=0.9470
+  epoch 6/15  val_acc=0.9534
+  epoch 7/15  val_acc=0.9636
+  epoch 8/15  val_acc=0.9585
+  epoch 9/15  val_acc=0.9687
+  epoch 10/15  val_acc=0.9751
+  epoch 11/15  val_acc=0.9713
+  epoch 12/15  val_acc=0.9713
+  epoch 13/15  val_acc=0.9738
+  epoch 14/15  val_acc=0.9738
+  epoch 15/15  val_acc=0.9732
+  test: {'accuracy': 0.9766233766233766, 'macro_f1': 0.9746366253592363}
+
+=== Baseline comparison ===
+       backbone  params_M  latency_ms  accuracy  macro_f1
+convnextv2_tiny      27.9        8.69  0.976623  0.974637
+
+
+======================================================================
+CELL 25: # Compare the two training runs side-by-side.
+======================================================================
+/content/ExplainableCropAI
+backbone,params_M,latency_ms,accuracy,macro_f1
+convnextv2_tiny,27.9,8.75,0.9766233766233766,0.9758568269680229
+backbone,params_M,latency_ms,accuracy,macro_f1
+convnextv2_tiny,27.9,8.69,0.9766233766233766,0.9746366253592363
+=== Baseline comparison ===
+       backbone  params_M  latency_ms  accuracy  macro_f1
+convnextv2_tiny      27.9        8.69  0.976623  0.974637
+
+
+======================================================================
+CELL 27: # Run three things in sequence:
+======================================================================
+{
+  "accuracy": 97.7,
+  "macro_precision": 97.5,
+  "macro_recall": 97.4,
+  "macro_f1": 97.5,
+  "top2_accuracy": 99.5,
+  "top3_accuracy": 99.7,
+  "n_test": 1540
+}
+                   class  precision  recall   f1  support
+   bacterial_leaf_blight       97.4   100.0 98.7       74
+   bacterial_leaf_streak      100.0    98.0 99.0       51
+bacterial_panicle_blight       98.0    98.0 98.0       49
+                   blast       98.8    96.8 97.8      249
+              brown_spot       97.3   100.0 98.6      142
+              dead_heart       99.5    99.5 99.5      217
+            downy_mildew       93.5    89.6 91.5       96
+                   hispa       97.6    98.4 98.0      245
+                  normal       97.4    98.5 97.9      266
+                  tungro       96.0    95.4 95.7      151
+
+=== Explanation faithfulness (mean over test sample) ===
+   method       name   n  insertion  deletion  runtime_s
+gradcampp Grad-CAM++ 300      0.855     0.566       0.04
+
+=== Explanation faithfulness (mean over test sample) ===
+   method       name   n  insertion  deletion  runtime_s
+gradcampp Grad-CAM++ 300      0.857     0.588       0.04
+
+=== Explanation faithfulness (mean over test sample) ===
+   method       name   n  insertion  deletion  runtime_s
+gradcampp Grad-CAM++ 300      0.855     0.566       0.04
+
+
+======================================================================
+CELL 29: # Paired bootstrap analysis: compare explanation faithfulness between the two models.
+======================================================================
+
+NO-DROPOUT minus BASELINE: 300 paired images
+  insertion: mean diff +0.0022  95% CI [-0.0055, +0.0097]
+  deletion: mean diff +0.0225  95% CI [+0.0071, +0.0379]
+
+BASELINE repeat minus BASELINE (noise floor): 300 paired images
+  insertion: mean diff +0.0000  95% CI [+0.0000, +0.0000]
+  deletion: mean diff +0.0000  95% CI [+0.0000, +0.0000]
+
+
+======================================================================
+CELL 31: # Break down the deletion score difference by disease class.
+======================================================================
+                          count   mean
+cls                                   
+bacterial_leaf_blight        16 -0.075
+bacterial_leaf_streak         8 -0.058
+bacterial_panicle_blight      5  0.092
+blast                        53  0.083
+brown_spot                   28 -0.109
+dead_heart                   43 -0.010
+downy_mildew                 16 -0.006
+hispa                        56  0.046
+normal                       53  0.074
+tungro                       22  0.031
+
+
+======================================================================
+CELL 34: # Evaluate the pre-trained checkpoint (not our own trained model).
+======================================================================
+{
+  "accuracy": 97.5,
+  "macro_precision": 97.2,
+  "macro_recall": 96.6,
+  "macro_f1": 96.9,
+  "top2_accuracy": 99.5,
+  "top3_accuracy": 99.7,
+  "n_test": 1540
+}
+                   class  precision  recall   f1  support
+   bacterial_leaf_blight      100.0    90.5 95.0       74
+   bacterial_leaf_streak      100.0    96.1 98.0       51
+bacterial_panicle_blight       96.0    98.0 97.0       49
+                   blast       98.0    97.2 97.6      249
+              brown_spot       96.6    99.3 97.9      142
+              dead_heart      100.0    99.5 99.8      217
+            downy_mildew       90.7    91.7 91.2       96
+                   hispa       97.6    99.2 98.4      245
+                  normal       98.5    98.1 98.3      266
+                  tungro       94.8    96.7 95.7      151
+
+
+======================================================================
+CELL 38: # DEBUGGING: Verify the np.trapz → np.trapezoid patch was applied.
+======================================================================
+/content/ExplainableCropAI
+src/evaluation/explanation_metrics.py:117:        insertion_auc = np.trapz(insertion_scores) / len(insertion_scores)
+src/evaluation/explanation_metrics.py:118:        deletion_auc = 1 - np.trapz(deletion_scores) / len(deletion_scores)
+src/evaluation/explanation_metrics.py:117:        insertion_auc = np.trapezoid(insertion_scores) / len(insertion_scores)
+src/evaluation/explanation_metrics.py:118:        deletion_auc = 1 - np.trapezoid(deletion_scores) / len(deletion_scores)
+
+
+======================================================================
+CELL 40: # DEBUGGING: Patch run_explanation_comparison.py to handle newer SHAP output format.
+======================================================================
+/content/ExplainableCropAI
+12433
+
+======================================================================
+CELL 42: # Smoke test: run all 6 explanation methods on 5 images.
+======================================================================
+[#7] faithfulness on 5 test images; methods=['gradcam', 'gradcampp', 'layercam', 'ig', 'lime', 'shap']
+
+=== Explanation faithfulness (mean over test sample) ===
+   method                 name  n  insertion  deletion  runtime_s
+  gradcam             Grad-CAM  5      0.914     0.488       0.24
+gradcampp           Grad-CAM++  5      0.916     0.506       0.05
+ layercam             LayerCAM  5      0.916     0.500       0.04
+       ig Integrated Gradients  5      0.897     0.564       0.76
+     lime                 LIME  5      0.852     0.382       9.38
+     shap                 SHAP  5      0.885     0.572      30.29
+wrote table_explanation_comparison.tex
+
+
+======================================================================
+CELL 44: # Reproduce paper results on 30 images, then diff against the paper's published CSV.
+======================================================================
+[#7] faithfulness on 30 test images; methods=['gradcam', 'gradcampp', 'layercam', 'ig', 'lime', 'shap']
+  10/30 images done
+  20/30 images done
+  30/30 images done
+
+=== Explanation faithfulness (mean over test sample) ===
+   method                 name  n  insertion  deletion  runtime_s
+  gradcam             Grad-CAM 30      0.885     0.559       0.09
+gradcampp           Grad-CAM++ 30      0.886     0.561       0.04
+ layercam             LayerCAM 30      0.887     0.559       0.04
+       ig Integrated Gradients 30      0.833     0.648       0.65
+     lime                 LIME 30      0.833     0.489       9.37
+     shap                 SHAP 30      0.842     0.658      30.10
+wrote table_explanation_comparison.tex
+2c2
+< gradcam,Grad-CAM,30,0.885,0.559
+---
+> gradcam,Grad-CAM,30,0.885,0.558
+6c6
+< lime,LIME,30,0.833,0.489
+---
+> lime,LIME,30,0.831,0.5
+
+
+======================================================================
+CELL 46: # DEBUGGING: Re-run LIME alone to check reproducibility.
+======================================================================
+=== Explanation faithfulness (mean over test sample) ===
+method name  n  insertion  deletion  runtime_s
+  lime LIME 30      0.837     0.488       9.36
+wrote table_explanation_comparison.tex
+
+
+======================================================================
+CELL 48: # DEBUGGING: Per-image comparison of our results vs the paper's published results.
+======================================================================
+180 rows (expect 180)
+          insertion_diff                         deletion_diff          \
+                    mean     std     min     max          mean     std   
+method                                                                   
+gradcam           0.0001  0.0004 -0.0007  0.0018        0.0003  0.0022   
+gradcampp         0.0000  0.0002 -0.0007  0.0005       -0.0002  0.0021   
+ig               -0.0001  0.0004 -0.0007  0.0013       -0.0002  0.0004   
+layercam         -0.0001  0.0004 -0.0018  0.0003        0.0007  0.0025   
+lime              0.0023  0.0112 -0.0093  0.0473       -0.0118  0.0641   
+shap             -0.0000  0.0005 -0.0011  0.0017       -0.0000  0.0007   
+              min     max  
+method                     
+gradcam   -0.0016  0.0112  
+gradcampp -0.0071  0.0027  
+ig        -0.0011  0.0009  
+layercam  -0.0025  0.0097  
+lime      -0.3468  0.0233  
+shap      -0.0021  0.0015  
+          image  deletion_you  deletion_paper  deletion_diff
+76   110151.jpg      0.135919        0.482715      -0.346796
+88   109704.jpg      0.155881        0.193556      -0.037675
+4    109434.jpg      0.696725        0.713663      -0.016938
+166  105645.jpg      0.884116        0.897820      -0.013704
+100  107687.jpg      0.759327        0.762930      -0.003603
+106  103578.jpg      0.214655        0.217321      -0.002666
+142  109427.jpg      0.905087        0.907586      -0.002499
+160  104543.jpg      0.973182        0.975633      -0.002451
+Name: lime
+Version: 0.2.0.1
+Name: scikit-image
+Version: 0.25.2
+
+
+======================================================================
+CELL 50: # DEBUGGING: Confirm the LIME anomaly is isolated to image 110151.jpg.
+======================================================================
+run1: [[0.924 0.136]] | run2: [[0.924 0.136]] | paper: [[0.933 0.483]]
+run1 mean deletion diff without that image: -0.0003
+run2 mean deletion diff without that image: -0.0009
+
+

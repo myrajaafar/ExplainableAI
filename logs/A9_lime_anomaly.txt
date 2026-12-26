@@ -1,0 +1,23 @@
+# Appendix A9: LIME anomaly isolated to 110151.jpg
+# Source cell 50 of IoT_Project.ipynb
+# Command/code that produced this output:
+#   # DEBUGGING: Confirm the LIME anomaly is isolated to image 110151.jpg.
+#   # Results:
+#   #   - Our run1 and run2 both give deletion=0.136 for this image (deterministic!)
+#   #   - Paper gives deletion=0.483 for this image
+#   #   - Without this image, mean deletion diff drops from -0.012 to -0.0003
+#   # Conclusion: The paper likely had a different LIME configuration or a bug for this image.
+#   # Our results are self-consistent (run1 == run2), so we trust our numbers.
+#   c = pd.read_csv("outputs_lime2/explanation_per_image.csv")
+#   r = lambda d: d[(d.method=="lime") & (d.image=="110151.jpg")][["insertion","deletion"]].round(3).values
+#   print("run1:", r(a), "| run2:", r(c), "| paper:", r(b))
+#   for name, d in [("run1", a), ("run2", c)]:
+#       x = d[d.method=="lime"].merge(b[b.method=="lime"], on="image", suffixes=("_y","_p"))
+#       x = x[x.image!="110151.jpg"]
+#       print(name, "mean deletion diff without that image:", round((x.deletion_y-x.deletion_p).mean(), 4))
+
+----------------------------------------------------------------------
+
+run1: [[0.924 0.136]] | run2: [[0.924 0.136]] | paper: [[0.933 0.483]]
+run1 mean deletion diff without that image: -0.0003
+run2 mean deletion diff without that image: -0.0009

@@ -1,0 +1,23 @@
+# Clone of ExplainableCropAI @ 96138f3
+# Source cell 2 of IoT_Project.ipynb
+# Command/code that produced this output:
+#   # Clone the ExplainableCropAI repo and install all required Python packages.
+#   # - timm: pretrained model architectures (ConvNeXt, etc.)
+#   # - imagehash: perceptual image hashing (used for data deduplication)
+#   # - nltk: natural language processing (used in some explanation methods)
+#   # - lime: LIME explainer (Local Interpretable Model-agnostic Explanations)
+#   # - shap: SHAP explainer (SHapley Additive exPlanations)
+#   # We also save a requirements.lock.txt so we can reproduce the exact environment later.
+#   %cd /content
+#   !git clone https://github.com/santoshray02/ExplainableCropAI.git
+#   %cd /content/ExplainableCropAI
+#   !git rev-parse HEAD
+#   !pip install -q timm imagehash nltk lime shap
+#   !pip freeze > requirements.lock.txt
+
+----------------------------------------------------------------------
+
+/content
+Cloning into 'ExplainableCropAI'...
+Receiving objects: 100% (497/497), 19.61 MiB | 17.95 MiB/s, done.
+96138f3363e46c5d9d4ee90e70c1443195ffc255

@@ -1,0 +1,30 @@
+# Debug: run_config.json inspection
+# Source cell 19 of IoT_Project.ipynb
+# Command/code that produced this output:
+#   # DEBUGGING: Inspect the training config saved by run_baselines_ablation.py.
+#   # Verifies: 10 classes, 15 epochs, batch_size=32, lr=0.0001, input_size=224, dropout=0.3.
+#   %cd /content/ExplainableCropAI
+#   !cat runs/drop0.3/run_config.json
+#   !head -3 runs/drop0.3/train.log
+
+----------------------------------------------------------------------
+
+/content/ExplainableCropAI
+{
+  "mode": "baselines",
+  "splits_csv": "experiments/outputs/splits.csv",
+  "backbone": "convnextv2_tiny",
+  "backbones": [
+    "convnextv2_tiny"
+  ],
+  "num_classes": 10,
+  "epochs": 15,
+  "batch_size": 32,
+  "lr": 0.0001,
+  "input_size": 224,
+  "mc_samples": 30,
+  "output_dir": "runs/drop0.3",
+  "seed": 42,
+  "drop_rate": 0.3,
+  "cpu": false
+}

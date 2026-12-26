@@ -1,0 +1,29 @@
+# Per-disease deletion difference breakdown
+# Source cell 31 of IoT_Project.ipynb
+# Command/code that produced this output:
+#   # Break down the deletion score difference by disease class.
+#   # Positive mean = dropout=0.0 is worse (higher deletion = worse explanation).
+#   # Negative mean = dropout=0.0 is better.
+#   # This shows which diseases have more faithful explanations with/without dropout.
+#   import pandas as pd
+#   sp = pd.read_csv("experiments/outputs/splits.csv")
+#   sp["image"] = sp.image_path.str.split("/").str[-1]; sp["cls"] = sp.image_path.str.split("/").str[-2]
+#   a = pd.read_csv("runs/drop0.3/faith/explanation_per_image.csv"); b = pd.read_csv("runs/drop0.0/faith/explanation_per_image.csv")
+#   m = a.merge(b, on="image", suffixes=("_a","_b")).merge(sp[["image","cls"]].drop_duplicates("image"), on="image")
+#   m["d_del"] = m.deletion_b - m.deletion_a
+#   print(m.groupby("cls").d_del.agg(["count","mean"]).round(3))
+
+----------------------------------------------------------------------
+
+                          count   mean
+cls                                   
+bacterial_leaf_blight        16 -0.075
+bacterial_leaf_streak         8 -0.058
+bacterial_panicle_blight      5  0.092
+blast                        53  0.083
+brown_spot                   28 -0.109
+dead_heart                   43 -0.010
+downy_mildew                 16 -0.006
+hispa                        56  0.046
+normal                       53  0.074
+tungro                       22  0.031
