@@ -197,14 +197,7 @@ mixed (`results/per_class_deletion_diff.csv`): brown spot, bacterial leaf blight
 
 ---
 
-## 7. Article
-
-The 4-page IEEE two-column report accompanying this project is submitted separately with the
-course; it is not part of this repository.
-
----
-
-## 8. Citation of the reference work
+## 7. Citation of the reference work
 
 ```bibtex
 @software{explainablecropai,
