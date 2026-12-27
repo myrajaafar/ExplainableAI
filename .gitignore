@@ -14,8 +14,6 @@ gpu.txt
 faith_*.log
 *.zip
 
-# course paperwork (not a project deliverable)
+# course paperwork + the report (submitted separately, not pushed here)
 Cahier_des_charges*.pdf
-article/*.aux
-article/*.log
-article/*.xdv
+article/

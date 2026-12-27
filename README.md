@@ -18,7 +18,6 @@ transcribed table is in [`results/`](results/) (spec requirement M7).
 IoT_Project.ipynb        # the full experiment notebook (all runs, all outputs)
 logs/                    # raw verbatim outputs of every run (extracted from the notebook)
 results/                 # result tables (CSV) transcribed from those logs
-article/                 # 4-page IEEE two-column article (.tex + figures)
 data_provenance.md       # dataset name, URL, licence, size (spec M2)
 requirements.txt         # pinned dependencies
 requirements.lock.txt    # exact pip-freeze environment of our runs
@@ -200,11 +199,8 @@ mixed (`results/per_class_deletion_diff.csv`): brown spot, bacterial leaf blight
 
 ## 7. Article
 
-The 4-page IEEE two-column article is in [`article/`](article/). Compile with:
-
-```bash
-pdflatex main.tex && pdflatex main.tex   # run twice for references
-```
+The 4-page IEEE two-column report accompanying this project is submitted separately with the
+course; it is not part of this repository.
 
 ---
 
