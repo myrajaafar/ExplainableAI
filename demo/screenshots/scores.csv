@@ -1,0 +1,11 @@
+image,model,prediction,insertion_auc,deletion_auc
+100012.jpg,Baseline (dropout 0.3),blast,0.882,0.921
+100012.jpg,No-dropout (0.0),blast,0.83,0.87
+100022.jpg,Baseline (dropout 0.3),brown_spot,0.887,0.637
+100022.jpg,No-dropout (0.0),brown_spot,0.936,0.626
+100019.jpg,Baseline (dropout 0.3),downy_mildew,0.809,0.591
+100019.jpg,No-dropout (0.0),downy_mildew,0.92,0.423
+100018.jpg,Baseline (dropout 0.3),normal,0.743,0.241
+100018.jpg,No-dropout (0.0),normal,0.733,0.519
+100003.jpg,Baseline (dropout 0.3),hispa,0.933,0.606
+100003.jpg,No-dropout (0.0),hispa,0.931,0.749
