@@ -1,4 +1,4 @@
 model,accuracy,macro_f1,n_test,source_cell
 paper's released checkpoint (our eval),97.5,96.9,1540,34
-our retrain drop0.3,97.7,97.5,1540,27
+our retrain drop0.3,97.7,97.6,1540,12
 our retrain drop0.0,97.7,97.5,1540,27
