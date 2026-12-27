@@ -10,7 +10,6 @@ __pycache__/
 runs/
 outputs/
 outputs_repro/
-requirements.lock.txt
 gpu.txt
 faith_*.log
 *.zip

@@ -1,7 +1,7 @@
-# Direct dependencies of IoT_Project.ipynb (Google Colab, Python 3.11, T4 GPU).
+# Direct dependencies of IoT_Project.ipynb (Google Colab, Python 3.13, T4 GPU).
 # Versions marked [log] are confirmed from committed run outputs; the exact
 # transitive environment of our runs was captured with `pip freeze` inside the
-# notebook (cell 2) and stored with the run artifacts as requirements.lock.txt.
+# notebook (cell 2) and is committed at the repository root as requirements.lock.txt.
 #
 # Reference implementation pinned at commit:
 #   https://github.com/santoshray02/ExplainableCropAI/tree/96138f3363e46c5d9d4ee90e70c1443195ffc255

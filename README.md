@@ -21,6 +21,7 @@ results/                 # result tables (CSV) transcribed from those logs
 article/                 # 4-page IEEE two-column article (.tex + figures)
 data_provenance.md       # dataset name, URL, licence, size (spec M2)
 requirements.txt         # pinned dependencies
+requirements.lock.txt    # exact pip-freeze environment of our runs
 ```
 
 The reference implementation is **not** vendored; the notebook clones it at a fixed commit (see §3).
@@ -29,10 +30,11 @@ The reference implementation is **not** vendored; the notebook clones it at a fi
 
 ## 2. Environment
 
-* Python 3.11 (Google Colab, T4 GPU for training; CPU is sufficient for evaluation)
+* Python 3.13 (Google Colab, T4 GPU for training; CPU is sufficient for evaluation)
 * `requirements.txt` pins the direct dependencies. The exact transitive environment of our runs was
-  captured with `pip freeze > requirements.lock.txt` inside the notebook (cell 2) and saved with the
-  run artifacts; `lime==0.2.0.1` and `scikit-image==0.25.2` are confirmed from the run logs.
+  captured with `pip freeze > requirements.lock.txt` inside the notebook (cell 2) and is committed at
+  the repository root as [`requirements.lock.txt`](requirements.lock.txt); `lime==0.2.0.1` and
+  `scikit-image==0.25.2` are confirmed from the run logs.
 
 ```bash
 pip install -r requirements.txt
