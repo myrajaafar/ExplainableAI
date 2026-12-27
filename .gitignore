@@ -18,6 +18,7 @@ faith_*.log
 demo/_check/
 demo/serve.log
 demo/serve.err
+demo/make_video.py
 
 # course paperwork + the report (submitted separately, not pushed here)
 Cahier_des_charges*.pdf
